@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace the host below with the real deployed host if Render assigns a different name. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://pasteread.onrender.com/</loc></url>
+  <url><loc>https://pasteread.onrender.com/about.html</loc></url>
+  <url><loc>https://pasteread.onrender.com/privacy.html</loc></url>
+  <url><loc>https://pasteread.onrender.com/terms.html</loc></url>
+</urlset>

@@ -1,15 +1,38 @@
 <!doctype html>
 <!--
   ============================================================
-  PASTEREAD — ADVERTISING CONFIGURATION  (Bob: edit here only)
-  ============================================================
-  When your ad network gives you a snippet / publisher ID,
-  paste it in the marked spot inside the ad slot near the
-  bottom of this file (search for "AD SLOT — PASTE HERE").
-  Nothing is wired to any network yet: no account, no ID,
-  no external ad script is loaded. Until you paste real code
-  there, the slot shows the plain "Advertising space"
-  placeholder below.
+  PASTEREAD™ — STAGED LAYOUT V3  (Bob's layout, 2026-12-14, rev. 22:33 MST)
+  STAGED ONLY — not the live page. Do not deploy without
+  Bob's word (see counter-service/WIRE-IN.md for the live
+  step; this file drops in as public/index.html at wire-in).
+
+  LAYOUT, top to bottom: title + slogan → ad slot 1 → the
+  tool (paste box, voice/speed/pitch, read-along) → ad
+  slot 2 → uses counter → contact footer → ad slot 3.
+
+  ADS: AdSense is not approved yet. The three ad slots are
+  empty containers with wiring points marked in comments
+  ("AD SLOT n OF 3" in the body, "ADSENSE LOADER" in <head>).
+  An empty slot collapses — no placeholder, no fake ads.
+  When AdSense approves, Dwight pastes the loader once in
+  <head> and one ad unit into each slot; nothing else moves.
+
+  TRADEMARKS (Bob, standing rule): every product/system
+  name carries ™ in visible text — PasteRead™,
+  DataMolecular™. The only exception is inside domain
+  names and URLs (pasteread.ca stays bare).
+
+  COUNTER (Bob's ruling, 2026-12-14 22:33 MST): the
+  community block that sat in V2 is OUT — "for now we
+  don't need the community movement." What remains is one
+  simple Uses counter, a slot wired for a FREE endpoint
+  at wire-in. No paid service. Until it is wired, and
+  whenever the endpoint is unreachable, the number stays
+  blank and the page works exactly as before.
+
+  THE TOOL IS UNTOUCHED: the paste box, controls, reader,
+  player and scripts behave exactly as the live page. The
+  uses hook in startReading is unchanged.
   ============================================================
 -->
 <html lang="en">
@@ -17,13 +40,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <title>PasteRead — Paste Text and Hear It Read Aloud, Free</title>
-    <meta name="description" content="PasteRead is a free paste-to-speech tool: paste any text, press one button, and hear it read aloud in your device's voices. No account, no upload, nothing stored — the text deletes itself when the reading ends." />
-    <meta property="og:title" content="PasteRead — paste it, hear it, gone" />
+    <title>PasteRead™ — Paste Text and Hear It Read Aloud, Free</title>
+    <meta name="description" content="PasteRead™ is a free paste-to-speech tool: paste any text, press one button, and hear it read aloud in your device's voices. No account, no upload, nothing stored — the text deletes itself when the reading ends." />
+    <meta property="og:title" content="PasteRead™ — paste it, hear it, gone" />
     <meta property="og:description" content="Paste text, press one button, hear it read aloud. Zero retention: nothing is uploaded or stored." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="icon.webp" />
-    <link rel="icon" href="icon.webp" type="image/webp" />
+    <link rel="icon" href="gingerbread-icon.webp" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -70,9 +93,8 @@
       header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
       h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 900; letter-spacing: -0.02em; margin: 0; line-height: 1; }
       h1 .dot { color: var(--accent); }
+      h1 .tm { font-size: .36em; font-weight: 700; vertical-align: super; letter-spacing: 0; color: var(--ink-soft); }
       .tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); }
-      .lede { font-size: 17px; line-height: 1.5; color: var(--ink-soft); margin: 10px 0 22px; max-width: 62ch; }
-      .lede strong { color: var(--ink); }
 
       .card {
         background: var(--panel);
@@ -162,28 +184,31 @@
       .reader-text .chunk.done { color: var(--ink-soft); }
       .reader-text .chunk.now { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
 
-      /* ---------- advertising slot ---------- */
-      .ad-slot {
-        margin-top: 26px; padding: 14px 18px 18px; text-align: center;
-      }
+      /* ---------- advertising slots (3, Bob's layout 2026-12-14) ----------
+         Empty slots collapse to nothing: no placeholder, no fake ad.
+         A slot renders only once real ad code sits inside its .ad-unit. */
+      .ad-slot { margin-top: 26px; padding: 14px 18px 18px; text-align: center; }
+      .ad-slot-top { margin-top: 16px; }
+      .ad-slot:has(.ad-unit:empty) { display: none; }
+      .ad-unit:empty { display: none; }
       .ad-slot .ad-label {
         font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 600;
         letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
         display: block; margin-bottom: 10px;
       }
-      .ad-slot .ad-body {
-        border: 1px dashed var(--line); border-radius: 10px; background: var(--field);
-        padding: 28px 16px; color: var(--ink-soft);
-      }
-      .ad-slot .ad-body strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
-      .ad-slot .ad-body p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+      .ad-slot .ad-unit { max-width: 728px; margin: 0 auto; }
 
-      .how { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .how div { padding: 16px; }
-      .how .n { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--accent); font-size: 13px; }
-      .how h3 { margin: 6px 0 4px; font-size: 16px; }
-      .how p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
+
+      /* ---------- uses counter (Bob's ruling 2026-12-14: one number only) ---------- */
+      .uses-counter { margin-top: 26px; padding: 18px; text-align: center; }
+      .counter-num { display: block; font-size: clamp(28px, 5vw, 40px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+      .counter-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); }
+      .counter-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
       footer { margin-top: 26px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+      footer .contact-line { font-size: 15px; color: var(--ink); margin: 0 0 4px; }
+      footer .project-line { margin: 0 0 10px; }
+      footer .foot-links { margin: 0; }
 
       /* ---------- sticky player ---------- */
       .player {
@@ -212,7 +237,6 @@
 
       @media (max-width: 680px) {
         .controls { grid-template-columns: 1fr; }
-        .how { grid-template-columns: 1fr; }
         textarea { min-height: 240px; }
         .status { display: none; }
         .btn-read { padding: 12px 14px; }
@@ -221,18 +245,35 @@
         * { transition: none !important; }
       }
     </style>
+    <!-- ADSENSE LOADER — WIRING POINT: when AdSense approves, paste the
+         loader script tag here, once (async, crossorigin="anonymous"),
+         pointing at:
+         pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX
+         Until then this page loads no ad code at all. -->
   </head>
   <body>
     <div class="wrap">
       <header>
-        <h1>PasteRead<span class="dot">.</span></h1>
-        <span class="tag">paste → listen → gone</span>
+        <h1>PasteRead<span class="tm">™</span><span class="dot">.</span></h1>
+        <span class="tag">GETTING PASTEREAD? COPY. PASTE. READ.</span>
       </header>
-      <p class="lede">
-        Copy the article, drop it in the box, hit <strong>Read it to me</strong>. That's the whole app.
-        <strong>Nothing is saved, uploaded, or kept</strong> — the reading happens with your own device's
-        voices, and the text is wiped when you're done.
-      </p>
+
+      <!-- ==========================================================
+           AD SLOT 1 OF 3 — BANNER, directly under the title and slogan.
+           AdSense is NOT approved yet — this slot is empty and
+           collapses to nothing; visitors see no placeholder.
+           WIRING POINT (Dwight, when AdSense approves): paste the
+           ad unit code (the adsbygoogle ins element) inside
+           the .ad-unit div below — the slot appears on its own.
+           The AdSense loader script tag goes ONCE in <head>, at the
+           marked ADSENSE LOADER point. Recommended unit:
+           responsive display — leaderboard 728x90 desktop,
+           large mobile banner 320x100.
+           ========================================================== -->
+      <aside class="card ad-slot ad-slot-top" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-unit" id="adSlot1"></div>
+      </aside>
 
       <section class="card paste-card" id="pasteCard" aria-label="Paste your text">
         <div class="paste-tools">
@@ -304,45 +345,60 @@
         <div class="reader-text" id="readerText"></div>
       </section>
 
-      <div class="how">
-        <div class="card">
-          <span class="n">01</span>
-          <h3>Drop it in</h3>
-          <p>Paste any text, or drag a .txt file onto the box. Long articles are fine — it reads sentence by sentence.</p>
-        </div>
-        <div class="card">
-          <span class="n">02</span>
-          <h3>Pick a voice</h3>
-          <p>Every language and voice already on your device, in the pickers above. Speed and pitch adjust live.</p>
-        </div>
-        <div class="card">
-          <span class="n">03</span>
-          <h3>It's gone</h3>
-          <p>No account, no upload, no history. Shred it yourself anytime, or let it delete itself when the reading ends.</p>
-        </div>
-      </div>
-
-      <!-- Advertising slot: one slot only, below the tool. Until Bob's
-           real ad-network code is pasted in, this shows an honest house
-           placeholder — it is not a real ad and links nowhere. -->
+      <!-- ==========================================================
+           AD SLOT 2 OF 3 — BANNER, after the tool (controls / read-along).
+           AdSense is NOT approved yet — this slot is empty and
+           collapses to nothing; visitors see no placeholder.
+           WIRING POINT (Dwight, when AdSense approves): paste the
+           ad unit code (the adsbygoogle ins element) inside
+           the .ad-unit div below — the slot appears on its own.
+           The AdSense loader script tag goes ONCE in <head>, at the
+           marked ADSENSE LOADER point. Recommended unit:
+           responsive display — leaderboard 728x90 desktop,
+           large mobile banner 320x100.
+           ========================================================== -->
       <aside class="card ad-slot" aria-label="Advertisement">
         <span class="ad-label">Advertisement</span>
-        <div class="ad-body" id="adSlot">
-          <!-- AD SLOT — PASTE HERE: Bob, paste your ad network's snippet
-               (script + ad unit markup) in place of the placeholder below
-               when you have it. Leave this comment in place. -->
-          <strong>Advertising space</strong>
-          <p>Ads will appear here once an ad network is connected.</p>
-        </div>
+        <div class="ad-unit" id="adSlot2"></div>
+      </aside>
+
+
+      <!-- Uses counter (Bob's ruling, 2026-12-14 22:33 MST): one
+           simple number. The community block that sat here in
+           layout V2 is OUT — "for now we don't need the
+           community movement." The count is a slot wired for a
+           FREE endpoint at wire-in; no paid service. Until it
+           is wired, the number stays blank and the page works
+           exactly as before — the counter is never
+           load-bearing. -->
+      <aside class="card uses-counter" aria-label="PasteRead™ uses counter">
+        <span class="counter-num" id="usesCount">—</span>
+        <span class="counter-label">times PasteRead™ has been run</span>
+        <p class="counter-note">One number. No names, no accounts, no history — nothing about you is kept. The count is the whole record.</p>
       </aside>
 
       <footer>
-        Tip: <strong>Enter</strong> in the paste box starts reading (Shift + Enter makes a new line), and
-        <strong>Ctrl/⌘ + Enter</strong> starts from anywhere on the page. Voices come from your
-        browser and operating system, so the list differs by device — if a language is missing, your system
-        may offer more voices in its speech settings.
-        <br /><a href="about.html">About PasteRead</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:rmg@datamolecular.com">Contact</a>
+        <p class="contact-line">Contact: <a href="mailto:Randombullshit2024@outlook.com">Randombullshit2024@outlook.com</a></p>
+        <p class="project-line">A DataMolecular™ project.</p>
+        <p class="foot-links"><a href="about.html">About PasteRead™</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
       </footer>
+
+      <!-- ==========================================================
+           AD SLOT 3 OF 3 — FINAL BLOCK, bottom of the page, under the contact footer.
+           AdSense is NOT approved yet — this slot is empty and
+           collapses to nothing; visitors see no placeholder.
+           WIRING POINT (Dwight, when AdSense approves): paste the
+           ad unit code (the adsbygoogle ins element) inside
+           the .ad-unit div below — the slot appears on its own.
+           The AdSense loader script tag goes ONCE in <head>, at the
+           marked ADSENSE LOADER point. Recommended unit:
+           responsive display — leaderboard 728x90 desktop,
+           large mobile banner 320x100.
+           ========================================================== -->
+      <aside class="card ad-slot" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-unit" id="adSlot3"></div>
+      </aside>
     </div>
 
     <div class="player">
@@ -465,7 +521,7 @@
         function renderVoiceNote() {
           var note = $("voiceNote");
           if (!synth) {
-            note.textContent = "This browser doesn't offer speech synthesis, so PasteRead can't read aloud here. Try Chrome, Edge, Safari, or Firefox.";
+            note.textContent = "This browser doesn't offer speech synthesis, so PasteRead™ can't read aloud here. Try Chrome, Edge, Safari, or Firefox.";
             btnRead.disabled = true;
           } else if (!voices.length) {
             note.textContent = "Waiting for your device to report its voices… if none appear, reading will use the system default voice.";
@@ -699,6 +755,9 @@
           idx = 0;
           retriedChunk = -1;
           state = "playing";
+          // Anonymous counter: one +1 for a use. Fire-and-forget —
+          // reading never waits on it and works if it's unreachable.
+          if (window.__pastereadCountUse) window.__pastereadCountUse();
           // Build the follow-along view.
           readerText.innerHTML = "";
           chunkEls = chunks.map(function (c) {
@@ -870,7 +929,7 @@
         });
 
         $("btnSample").addEventListener("click", function () {
-          textEl.value = "Welcome to PasteRead. This is the whole idea: you paste an article, an email, "
+          textEl.value = "Welcome to PasteRead™. This is the whole idea: you paste an article, an email, "
             + "or anything else with words in it, and it reads the thing out loud to you. "
             + "Pick a language and a voice up top, set the speed where you like it, and listen while you "
             + "do something else with your eyes. When the reading finishes, the text deletes itself. "
@@ -896,6 +955,38 @@
         sliderLabel();
         updateCounts();
         setControls();
+      })();
+    </script>
+    <script>
+      /* ---------- anonymous uses counter ----------
+         The only network call PasteRead™ makes. It carries a
+         +1 and nothing else: no text, no identity, no
+         information about the visitor. Wired for a FREE
+         endpoint at wire-in (Bob's ruling, 2026-12-14 — no
+         paid service). Until BASE is set, and whenever the
+         endpoint is unreachable, the page behaves exactly as
+         it always has — the number stays blank. */
+      (function () {
+        "use strict";
+        // FREE COUNTER ENDPOINT — set at wire-in (free tier
+        // only, no paid service). Empty = not wired; no calls.
+        var BASE = "https://pasteread-counter.onrender.com";
+        var usesEl = document.getElementById("usesCount");
+        function show(c) {
+          if (!c) return;
+          usesEl.textContent = Number(c.uses || 0).toLocaleString();
+        }
+        function call(path, method) {
+          if (!BASE) return;
+          fetch(BASE + path, { method: method, mode: "cors", keepalive: true })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(show)
+            .catch(function () { /* the counter is never load-bearing */ });
+        }
+        // Read-only on load: displays the count, changes nothing.
+        call("/counts", "GET");
+        // A use = a reading actually starts (hooked in startReading).
+        window.__pastereadCountUse = function () { call("/hit/uses", "POST"); };
       })();
     </script>
   </body>

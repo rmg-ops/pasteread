@@ -244,13 +244,13 @@
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; }
       }
-    </style>
+    /* Anti-adblock popup */ .adblock-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,0.55);} .adblock-modal.show{display:flex;} .adblock-modal-card{position:relative;width:100%;max-width:520px;background:#fff;color:#1f2937;border-radius:16px;padding:28px 26px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.35);} .adblock-modal-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:26px;line-height:1;color:#666;cursor:pointer;} .adblock-modal-eyebrow{font-size:13px;font-weight:600;letter-spacing:.02em;color:#666;margin:0 0 12px;} .adblock-modal-headline{font-size:20px;line-height:1.4;font-weight:800;margin:0 0 12px;} .adblock-modal-body{font-size:15px;line-height:1.6;color:#333;margin:0 0 20px;} .adblock-modal-allow{border:0;border-radius:999px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;padding:12px 28px;cursor:pointer;} .adblock-modal-allow:hover{background:#1d4ed8;} #adblock-bait{position:absolute;left:-9999px;top:0;width:300px;height:250px;} </style>
     <!-- ADSENSE LOADER — WIRING POINT: when AdSense approves, paste the
          loader script tag here, once (async, crossorigin="anonymous"),
          pointing at:
          pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX
          Until then this page loads no ad code at all. -->
-  </head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3746697027503368" crossorigin="anonymous"></script> </head>
   <body>
     <div class="wrap">
       <header>
@@ -994,5 +994,13 @@
         window.__pastereadCountUse = function () { call("/hit/uses", "POST"); };
       })();
     </script>
-  </body>
+  <div id="adblock-modal" class="adblock-modal" aria-hidden="true"> <div class="adblock-modal-card" role="dialog" aria-modal="true" aria-label="Ad blocker notice"> <button type="button" class="adblock-modal-close" aria-label="Close">×
+  </button> <p class="adblock-modal-eyebrow">Welcome to DataMolecular™ No Retention Tools
+  </p> <p class="adblock-modal-headline"><strong>I get it, I hate em too. That is why DataMolecular™'s Goal is to change the industry. It's YOUR data, NOT ours!</strong>
+  </p> <p class="adblock-modal-body">I understand Adblocker, yet, I need YOUR help to discipline this Digital Authoritarianism. We The People, Strengthen Numbers, Strength in Numbers. They have size, WE have Volume. 1000 Toddlers vs 1 Goog.... Gorilla.
+  </p> <button type="button" class="adblock-modal-allow">Allow ads
+  </button> 
+  </div> 
+  </div> 
+    <div id="adblock-bait" class="ad-banner adsbygoogle" aria-hidden="true"></div> <script>(function(){var KEY='pasteread-adblock-dismissed';function dismiss(){var m=document.getElementById('adblock-modal');if(m){m.classList.remove('show');m.setAttribute('aria-hidden','true');}try{sessionStorage.setItem(KEY,'1');}catch(e){}}function show(){var m=document.getElementById('adblock-modal');if(!m)return;m.classList.add('show');m.setAttribute('aria-hidden','false');}function isBlocked(){var bait=document.getElementById('adblock-bait');var baitHidden=false;if(bait){var rect=bait.getBoundingClientRect();baitHidden=bait.offsetHeight===0||rect.height===0||window.getComputedStyle(bait).display==='none';}var adsenseFailed=typeof window.adsbygoogle==='undefined';return baitHidden||adsenseFailed;}function init(){try{if(sessionStorage.getItem(KEY))return;}catch(e){}var allow=document.querySelector('.adblock-modal-allow');if(allow)allow.addEventListener('click',dismiss);var closeBtn=document.querySelector('.adblock-modal-close');if(closeBtn)closeBtn.addEventListener('click',dismiss);function check(){try{if(sessionStorage.getItem(KEY))return;}catch(e){}if(isBlocked())show();}window.addEventListener('load',function(){setTimeout(check,800);});if(document.readyState==='complete'){setTimeout(check,800);}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}})();</script> </body>
 </html>

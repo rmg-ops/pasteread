@@ -209,6 +209,11 @@
       footer .contact-line { font-size: 15px; color: var(--ink); margin: 0 0 4px; }
       footer .project-line { margin: 0 0 10px; }
       footer .foot-links { margin: 0; }
+      footer .tip-line { margin: 10px 0 0; }
+      footer .tip-panel { margin: 8px 0 0; }
+      footer .tip-label { margin: 0 0 4px; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+      footer .tip-addr { margin: 0 0 8px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; word-break: break-all; }
+      footer .tip-copied { margin-left: 8px; font-size: 13px; }
 
       /* ---------- sticky player ---------- */
       .player {
@@ -381,6 +386,13 @@
         <p class="contact-line">Contact: <a href="mailto:Randombullshit2024@outlook.com">Randombullshit2024@outlook.com</a></p>
         <p class="project-line">A DataMolecular™ project.</p>
         <p class="foot-links"><a href="about.html">About PasteRead™</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+        <p class="tip-line"><button type="button" id="tipBtn" aria-expanded="false" aria-controls="tipPanel">Tip</button></p>
+        <div class="tip-panel" id="tipPanel" hidden>
+          <p class="tip-label">Monero (XMR):</p>
+          <p class="tip-addr"><a href="monero:43fxPcW9AXgWfWBb4t714CUUes1YGoCAkR9EqpBMLt1AUJ5fjEBM2J7d1HWDii4gkgaUfAmFDtSYcUJKM3Z2wzhF3kdM1LY">43fxPcW9AXgWfWBb4t714CUUes1YGoCAkR9EqpBMLt1AUJ5fjEBM2J7d1HWDii4gkgaUfAmFDtSYcUJKM3Z2wzhF3kdM1LY</a></p>
+          <button type="button" id="tipCopy">Copy address</button><span class="tip-copied" id="tipCopied" role="status"></span>
+        </div>
+        <script>(function(){var ADDR="43fxPcW9AXgWfWBb4t714CUUes1YGoCAkR9EqpBMLt1AUJ5fjEBM2J7d1HWDii4gkgaUfAmFDtSYcUJKM3Z2wzhF3kdM1LY";var btn=document.getElementById("tipBtn");var panel=document.getElementById("tipPanel");if(btn&&panel){btn.addEventListener("click",function(){var open=panel.hidden;panel.hidden=!open;btn.setAttribute("aria-expanded",String(open));});}var copy=document.getElementById("tipCopy");var note=document.getElementById("tipCopied");if(copy){copy.addEventListener("click",function(){function done(){if(note){note.textContent="Copied.";}}function fallback(){var ta=document.createElement("textarea");ta.value=ADDR;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ADDR).then(done,fallback);}else{fallback();}});}})();</script>
       <div style="text-align:center; margin: 16px 0 4px;"> 
         <a href="https://peerpush.com/p/pasteread" target="_blank" rel="noopener">   
           <img src="https://peerpush.com/p/pasteread/badge.png" alt="PasteRead on PeerPush" width="230" height="65" loading="lazy" style="width: 230px; height: auto;" /> 
